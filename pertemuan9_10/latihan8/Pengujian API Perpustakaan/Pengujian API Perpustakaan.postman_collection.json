@@ -1,0 +1,206 @@
+{
+  "info": {
+    "name": "Pengujian API Perpustakaan",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Login Berhasil",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"123\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan7/login.php", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan7", "login.php"] }
+      },
+      "response": [
+        {
+          "name": "200 OK - Login berhasil",
+          "originalRequest": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"123\"\n}" },
+            "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan7/login.php", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan7", "login.php"] }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json; charset=UTF-8" }],
+          "body": "{\n  \"pesan\": \"Login berhasil\",\n  \"token\": \"f9d59efa1196e66a919b948014e6bbe8121bda7eb12b369a19c221a1d4aa07da\",\n  \"expired_at\": \"2026-12-14 03:30:36\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Login Gagal",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"1234\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan7/login.php", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan7", "login.php"] }
+      },
+      "response": [
+        {
+          "name": "401 Unauthorized - Username atau password salah",
+          "originalRequest": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"1234\"\n}" },
+            "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan7/login.php", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan7", "login.php"] }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json; charset=UTF-8" }],
+          "body": "{\n  \"error\": \"Username atau password salah\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. GET Semua Buku",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "x-api-key", "value": "perpustakaan123" }],
+        "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan5/latihan5.php", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan5", "latihan5.php"] }
+      },
+      "response": [
+        {
+          "name": "200 OK - Daftar semua buku",
+          "originalRequest": {
+            "method": "GET",
+            "header": [{ "key": "x-api-key", "value": "perpustakaan123" }],
+            "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan5/latihan5.php", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan5", "latihan5.php"] }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json; charset=UTF-8" }],
+          "body": "[\n  { \"id\": 1, \"judul\": \"Pemrograman PHP\", \"penulis\": \"Andi\", \"tahun\": 2022, \"stok\": 5 },\n  { \"id\": 2, \"judul\": \"Belajar MySQL\", \"penulis\": \"Budi\", \"tahun\": 2021, \"stok\": 10 },\n  { \"id\": 3, \"judul\": \"Dasar Pemrograman Web\", \"penulis\": \"Citra\", \"tahun\": 2023, \"stok\": 7 },\n  { \"id\": 4, \"judul\": \"Pemrograman Java\", \"penulis\": \"Dewi\", \"tahun\": 2020, \"stok\": 8 },\n  { \"id\": 5, \"judul\": \"Belajar Pemrograman Web\", \"penulis\": \"Rina\", \"tahun\": 2024, \"stok\": 6 },\n  { \"id\": 11, \"judul\": \"Belajar API Perpustakaan\", \"penulis\": \"Agung Surya Narendra\", \"tahun\": 2026, \"stok\": 10 }\n]"
+        }
+      ]
+    },
+    {
+      "name": "4. GET Tanpa API Key",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan5/latihan5.php", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan5", "latihan5.php"] }
+      },
+      "response": [
+        {
+          "name": "401 Unauthorized - API Key tidak valid",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan5/latihan5.php", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan5", "latihan5.php"] }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json; charset=UTF-8" }],
+          "body": "{\n  \"error\": \"API Key tidak valid\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "5. GET Berdasarkan ID",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "x-api-key", "value": "perpustakaan123" }],
+        "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan5/latihan5.php?id=1", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan5", "latihan5.php"], "query": [{ "key": "id", "value": "1" }] }
+      },
+      "response": [
+        {
+          "name": "200 OK - Buku ditemukan",
+          "originalRequest": {
+            "method": "GET",
+            "header": [{ "key": "x-api-key", "value": "perpustakaan123" }],
+            "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan5/latihan5.php?id=1", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan5", "latihan5.php"], "query": [{ "key": "id", "value": "1" }] }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json; charset=UTF-8" }],
+          "body": "{\n  \"id\": 1,\n  \"judul\": \"Pemrograman PHP\",\n  \"penulis\": \"Andi\",\n  \"tahun\": 2022,\n  \"stok\": 5\n}"
+        }
+      ]
+    },
+    {
+      "name": "6. GET Buku Tidak Ditemukan",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "x-api-key", "value": "perpustakaan123" }],
+        "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan5/latihan5.php?id=999", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan5", "latihan5.php"], "query": [{ "key": "id", "value": "999" }] }
+      },
+      "response": [
+        {
+          "name": "404 Not Found - Data buku tidak ditemukan",
+          "originalRequest": {
+            "method": "GET",
+            "header": [{ "key": "x-api-key", "value": "perpustakaan123" }],
+            "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan5/latihan5.php?id=999", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan5", "latihan5.php"], "query": [{ "key": "id", "value": "999" }] }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json; charset=UTF-8" }],
+          "body": "{\n  \"error\": \"Data buku tidak ditemukan\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "7. POST Tambah Buku",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{bearer_token_0m8f}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"judul\": \"Belajar API Perpustakaan\",\n  \"penulis\": \"Agung Surya Narendra\",\n  \"tahun\": 2026,\n  \"stok\": 10\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan6/latihan6.php", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan6", "latihan6.php"] }
+      },
+      "response": [
+        {
+          "name": "201 Created - Data buku berhasil ditambahkan",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{bearer_token_0m8f}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"judul\": \"Belajar API Perpustakaan\",\n  \"penulis\": \"Agung Surya Narendra\",\n  \"tahun\": 2026,\n  \"stok\": 10\n}" },
+            "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan6/latihan6.php", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan6", "latihan6.php"] }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json; charset=UTF-8" }],
+          "body": "{\n  \"pesan\": \"Data buku berhasil ditambahkan\",\n  \"id\": \"12\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "8. POST Tanpa Bearer Token",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"judul\": \"Belajar API Perpustakaan\",\n  \"penulis\": \"Agung Surya Narendra\",\n  \"tahun\": 2026,\n  \"stok\": 10\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan6/latihan6.php", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan6", "latihan6.php"] }
+      },
+      "response": [
+        {
+          "name": "401 Unauthorized - Bearer Token wajib disertakan",
+          "originalRequest": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"judul\": \"Belajar API Perpustakaan\",\n  \"penulis\": \"Agung Surya Narendra\",\n  \"tahun\": 2026,\n  \"stok\": 10\n}" },
+            "url": { "raw": "http://localhost/AA253/pertemuan9_10/latihan6/latihan6.php", "protocol": "http", "host": ["localhost"], "path": ["AA253", "pertemuan9_10", "latihan6", "latihan6.php"] }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json; charset=UTF-8" }],
+          "body": "{\n  \"error\": \"Bearer Token wajib disertakan\"\n}"
+        }
+      ]
+    }
+  ]
+}
