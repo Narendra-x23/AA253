@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost/AA253/pertemuan9_10/latihan5/latihan5.php
+method: GET
+headers:
+  - key: ""
+    value: ""
+    disabled: true
+order: 4000

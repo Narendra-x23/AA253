@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost/AA253/pertemuan9_10/latihan6/latihan6.php
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"judul\": \"Belajar API Perpustakaan\",\r
+
+    \    \"penulis\": \"Agung Surya Narendra\",\r
+
+    \    \"tahun\": 2026,\r
+
+    \    \"stok\": 10\r
+
+    }"
+order: 7743

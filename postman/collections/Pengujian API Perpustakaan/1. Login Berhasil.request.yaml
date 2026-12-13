@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost/AA253/pertemuan9_10/latihan7/login.php
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"username\": \"admin\",\r
+
+    \  \"password\": \"123\"\r
+
+    }"
+order: 1000

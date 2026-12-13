@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost/AA253/pertemuan9_10/latihan5/latihan5.php
+method: GET
+headers:
+  x-api-key: perpustakaan123
+order: 3000
